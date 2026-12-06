@@ -1,6 +1,7 @@
 > Membuat Folder Buku Tamu di dalam htdocs, kemudian membuat file index.php dengan isian sementara yang digunakan untuk pemeriksaan jika Folder Buku Tamu yang dibuat sudah benar dan dapat dibuka melalui localhost.
 
-> Tujuan dan batas :
+> MILESTONE MINGGU 9 
+Tujuan dan batas :
 
 Proyek ini bertujuan membuat form Buku Tamu Kampus sederhana yang dapat digunakan untuk menerima tiga informasi dari pengunjung, yaitu nama, email, dan pesan.
 Pada tahap minggu 9, pengembangan difokuskan pada pembuatan struktur form menggunakan HTML dan pengaturan tampilan menggunakan CSS.
@@ -51,3 +52,53 @@ Form Buku Tamu dengan tiga kolom telah dibuat.
 Tampilan form diatur menggunakan CSS.
 Atribut pengiriman POST telah disiapkan.
 Pengujian validasi browser dan tampilan dilakukan.
+
+> MILESTONE MINGGU 10
+
+Pertahankan bagian identitas, tujuan, dan struktur form dari versi sebelumnya. Perbarui bagian struktur berkas, cara menjalankan, hasil pengujian, dan luaran.
+
+Pembaruan struktur berkas :
+
+Berkas              |Fungsi
+
+index.php           Menampilkan form Buku Tamu.
+style.css           Mengatur tampilan form.
+latihan.php         Latihan variabel, output, dan percabangan PHP.
+proses.php          Halaman penerima awal untuk pengiriman form.
+cek-lingkungan.php  Memeriksa ketersediaan ekstensi PHP, termasuk mbstring.
+
+Pembaruan cara menjalankan "Aplikasi sekarang menggunakan lingkungan server lokal XAMPP."
+
+Kebutuhan: XAMPP, Apache aktif, PHP 8.2.12.
+
+Akses latihan PHP melalui: http://localhost/pwebdasar/buku-tamu/latihan.php
+Akses form melalui: http://localhost/pwebdasar/buku-tamu/index.php
+Halaman penerima: http://localhost/pwebdasar/buku-tamu/proses.php
+
+Berkas PHP harus diakses melalui localhost agar diproses oleh server PHP, bukan dibuka langsung sebagai berkas lokal.
+
+Hasil uji aktual - Minggu 10:
+
+ID      |Pengujian              |Hasil yang diharapkan       |Hasil aktual
+W10-01  Jumlah 1, status aktif  Jumlah pesan: 1; Form siap    sesuai
+W10-02  Jumlah 3, status aktif  Jumlah pesan: 3; Form siap    sesuai
+W10-03  Jumlah 3, status tutup  Jumlah pesan: 3; Form ditutup sesuai
+
+Catatan pembelajaran dan diagnosis:
+Pada minggu 10, PHP mulai digunakan untuk mempelajari variabel, output menggunakan echo, dan percabangan if-else.
+Pengujian memperlihatkan bahwa perubahan nilai variabel dapat memengaruhi hasil percabangan. Ketika status bernilai aktif, kondisi terpenuhi dan pesan Form siap ditampilkan. Ketika status diubah menjadi tutup, kondisi tidak terpenuhi sehingga bagian else dijalankan.
+Meletakkan file di dalam htdocs saja belum cukup untuk menjalankan PHP. Apache harus aktif, alamat URL harus benar, dan permintaan harus diproses oleh server.
+Pada tahap ini, proses.php baru disiapkan sebagai halaman penerima. Pembacaan data menggunakan $_POST belum menjadi kemampuan yang diselesaikan.
+
+Pemeriksaan lingkungan:
+
+Versi PHP: 8.2.12
+Ekstensi mbstring: Tersedia
+Apache: Berjalan
+
+Luaran sementara:
+
+PHP berhasil disiapkan pada lingkungan lokal.
+Latihan variabel dan percabangan diselesaikan.
+Halaman penerima proses.php dibuat.
+Lingkungan PHP dan mbstring diperiksa.
