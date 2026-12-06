@@ -1,0 +1,1 @@
+- Membuat Folder Buku Tamu di dalam htdocs, kemudian membuat file index.php dengan isian sementara yang digunakan untuk pemeriksaan jika Folder Buku Tamu yang dibuat sudah benar dan dapat dibuka melalui localhost.
