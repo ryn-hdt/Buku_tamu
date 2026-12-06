@@ -102,3 +102,62 @@ PHP berhasil disiapkan pada lingkungan lokal.
 Latihan variabel dan percabangan diselesaikan.
 Halaman penerima proses.php dibuat.
 Lingkungan PHP dan mbstring diperiksa.
+
+> MILESTONE MINGGU 11
+
+Perbarui bagian tujuan, struktur berkas, aturan input, hasil pengujian, dan penjelasan teknis.
+
+Pembaruan tujuan:
+Aplikasi sekarang tidak hanya menampilkan form, tetapi juga membaca data yang dikirim pengguna menggunakan metode POST.
+Halaman proses.php dikembangkan untuk membaca nama, email, dan pesan, membersihkan spasi di tepi input, serta menampilkan hasil dengan pengamanan output HTML.
+
+Pembaruan aturan input dan pemrosesan. Data form dipasangkan dengan kunci POST sebagai berikut:
+
+Atribut name  |Kunci PHP
+nama          $_POST["nama"]
+email         $_POST["email"]
+pesan         $_POST["pesan"]
+
+Sebelum ditampilkan, data diproses menggunakan:
+- is_string() untuk memeriksa bentuk data.
+- trim() untuk membuang spasi di awal dan akhir.
+- htmlspecialchars() untuk mengamankan output HTML.
+
+Encoding output menggunakan:
+ENT_QUOTES | ENT_SUBSTITUTE
+dengan karakter encoding UTF-8.
+
+Halaman penerima juga memeriksa metode permintaan. Permintaan selain POST ditolak menggunakan HTTP 405.
+
+Hasil uji aktual - Minggu 11
+
+ID      |Pengujian                                   |Hasil yang diharapkan       ||Hasil aktual
+W11-01  Mengirim nama Rani                           Nama: Rani                    Tampil
+W11-02  Nama dengan spasi tepi                       Spasi dihapus setelah trim    Dihilangkan
+W11-03  Membuka penerima dengan GET                  HTTP 405                      Ditolak
+W11-04  Mengubah name menjadi nama_lengkap sementara Kunci nama tidak ditemukan    Kosong
+W11-05  Mengirim ketiga kolom                        Ketiga nilai tampil           Semua Tampil
+W11-06  Mengirim <b>Halo</b>                         Tag tampil sebagai teks biasa Teks biasa
+W11-07  Mengirim pesan dua baris                     Baris baru tetap dipertahankan Baris di pertahankan
+W11-08  GET langsung ke proses.php                   HTTP 405                       405
+
+
+Catatan pembelajaran dan diagnosis:
+
+Perbedaan trim() dan htmlspecialchars() terletak pada tujuan penggunaannya.
+
+trim() digunakan untuk membersihkan spasi di awal dan akhir input. Sementara itu, htmlspecialchars() digunakan ketika data akan ditampilkan dalam konteks HTML agar karakter khusus tidak diperlakukan sebagai elemen HTML aktif.
+Sebagai contoh, input <b>Halo</b> harus ditampilkan sebagai tulisan biasa. Hal ini menunjukkan bahwa data pengguna tidak langsung dimasukkan ke dalam HTML tanpa proses encoding.
+CSS juga menggunakan white-space: pre-wrap pada bagian pesan agar baris baru yang dimasukkan pengguna tetap terlihat.
+
+Pada tahap ini, aplikasi sudah dapat menerima dan menampilkan data. Namun, validasi kelayakan isi secara lengkap masih perlu dikembangkan pada minggu 12.
+
+Setelah pengujian perubahan atribut name, seluruh atribut harus dikembalikan ke kondisi yang benar.
+
+Luaran sementara:
+
+Pembacaan tiga input melalui POST.
+Pembersihan spasi menggunakan trim().
+Pengamanan output menggunakan htmlspecialchars().
+Penolakan metode selain POST.
+Pemeliharaan baris baru pada pesan.
