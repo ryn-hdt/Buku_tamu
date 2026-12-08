@@ -151,13 +151,31 @@ Sebagai contoh, input <b>Halo</b> harus ditampilkan sebagai tulisan biasa. Hal i
 CSS juga menggunakan white-space: pre-wrap pada bagian pesan agar baris baru yang dimasukkan pengguna tetap terlihat.
 
 Pada tahap ini, aplikasi sudah dapat menerima dan menampilkan data. Namun, validasi kelayakan isi secara lengkap masih perlu dikembangkan pada minggu 12.
-
 Setelah pengujian perubahan atribut name, seluruh atribut harus dikembalikan ke kondisi yang benar.
 
 Luaran sementara:
-
 Pembacaan tiga input melalui POST.
 Pembersihan spasi menggunakan trim().
 Pengamanan output menggunakan htmlspecialchars().
 Penolakan metode selain POST.
 Pemeliharaan baris baru pada pesan.
+
+## Validasi Server
+
+Pada minggu 12, sistem dikembangkan dengan menambahkan validasi
+pada sisi server menggunakan PHP.
+
+Aturan validasi:
+- Nama wajib diisi dan maksimal 80 karakter.
+- Email harus memiliki format yang valid dan maksimal 120 karakter.
+- Pesan wajib diisi dan maksimal 500 karakter.
+
+Validasi dilakukan setelah data dibaca dari POST dan dibersihkan
+menggunakan trim().
+
+Pemeriksaan panjang teks menggunakan mb_strlen(), sedangkan
+validasi format email menggunakan filter_var().
+
+Jika terdapat kesalahan, sistem menampilkan daftar pesan
+kesalahan dan memberikan HTTP status 422. Jika seluruh isian
+memenuhi aturan, sistem menampilkan data yang diterima.
