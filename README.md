@@ -179,3 +179,23 @@ validasi format email menggunakan filter_var().
 Jika terdapat kesalahan, sistem menampilkan daftar pesan
 kesalahan dan memberikan HTTP status 422. Jika seluruh isian
 memenuhi aturan, sistem menampilkan data yang diterima.
+
+## Alat Bantu Pengujian
+
+File data-uji.php digunakan untuk menghasilkan data dengan
+panjang karakter tertentu.
+
+Data yang dihasilkan:
+- Nama: 80 dan 81 karakter.
+- Pesan: 500 dan 501 karakter.
+- Email: 120 dan 121 karakter.
+
+Cara menggunakan:
+1. Jalankan Apache melalui XAMPP.
+2. Buka http://localhost/pwebdasar/buku-tamu/data-uji.php.
+3. Salin data sesuai kebutuhan pengujian.
+4. Tempelkan data pada kolom form yang sesuai.
+5. Jalankan pengujian validasi melalui form buku tamu.
+
+File ini hanya digunakan sebagai alat bantu pengujian dan
+bukan bagian wajib dari fungsi utama aplikasi.
